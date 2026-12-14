@@ -1,0 +1,38 @@
+\begin{tikzpicture}[x=1.25cm,y=1.25cm, font=\small,line cap=round]
+  \foreach \y/\s/\name in {0/0/1,.8/.6/2,1.6/0/3}{
+    \draw[black!47,densely dotted] (\s-.433,\y)--(\s+4.033,\y);
+    \node[left] at (\s-.48,\y) {$D_{\name}$};
+    \draw[sea,thick,dashed] (\s,\y)--(\s+3.6,\y);
+  }
+  \foreach \i in {0,1,2,3}{
+    \draw[wire] (1.2*\i,0)--(1.2*\i+.6,.8)--(1.2*\i,1.6);
+    \ifnum\i<3
+      \draw[wire] (1.2*\i+1.2,0)--(1.2*\i+.6,.8)--(1.2*\i+1.2,1.6);
+    \fi
+  }
+  \draw[sea,thick] (4.2,.8)--(5.18,0.998997);
+  \fill (5.18,.998997) circle (1.65pt);
+  \draw[black!47,densely dotted] (5.18,.998997)--(5.613,.998997);
+  \foreach \i in {0,1,2,3}{
+    \fill (1.2*\i,0) circle (1.65pt) (1.2*\i+.6,.8) circle (1.65pt)
+      (1.2*\i,1.6) circle (1.65pt);
+  }
+  \draw[sea,thin] (2.1,-.35)--(2.1,1.07);
+  \fill[sea] (2.1,.4) circle (1.9pt);
+  \node[below] at (2.1,-.28) {$t$};
+  \node[below] at (2.4,0) {$u$};
+  \node[above] at (1.8,.8) {$v$};
+  \begin{scope}[shift={(6.7,.8)},scale=1.55]
+    \coordinate (A) at (.8660254,-.5);
+    \coordinate (B) at (.8660254,.5);
+    \coordinate (C) at (1.7320508,0);
+    \draw[black!42,densely dotted] (0,0)--(A)--(B)--cycle (A)--(C)--(B);
+    \path[fill=sea!9,draw=sea,semithick] (A) arc (-90:-30:1)
+      arc (30:90:1) arc (150:210:1)--cycle;
+    \draw[->,semithick] (0,0)--(1.22,.13) ;
+    \foreach \z/\pos in {A/below,B/above,C/right}{
+      \fill (\z) circle (1.4pt) node[\pos] {$\z$};
+    }
+    \fill (0,0) circle (1.4pt) node[left] {$0$};
+  \end{scope}
+\end{tikzpicture}

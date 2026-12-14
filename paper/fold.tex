@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,line cap=round]
+  \draw[wire] (-.55,.65)--(0,0)--(-.55,-.65) (2.55,.65)--(2,0)--(2.55,-.65);
+  \draw[semithick] (0,0)--(1,.65)--(2,0)--(1,-.65)--cycle (1,.65)--(1,-.65);
+  \foreach \x/\y/\n/\pos in {0/0/x/left,1/.65/v/above,1/-.65/p/below,2/0/y/right}
+    \fill (\x,\y) circle (1.9pt) node[\pos] {$\n$};
+  \draw[->] (2.9,0)--(3.8,0);
+  \foreach \s in {-1,1}{
+    \draw[wire] (4.95+.65*\s,.65)--(4.95,0)--(4.95+.65*\s,-.65);
+  }
+  \fill[sea] (4.95,0) circle (2.2pt) node[below=2pt,text=black] {$w$};
+  \begin{scope}[shift={(7.75,-.12)}]
+    \draw (90:.8)--(210:.8)--(330:.8)--cycle;
+    \foreach \a/\n/\pos in {90/i/above,210/j/below,330/k/below}
+      \fill (\a:.8) circle (1.9pt) node[\pos] {$\n$};
+  \end{scope}
+  \begin{scope}[shift={(11,0)}]
+    \draw (90:.89)--(162:.89)--(234:.89)--(306:.89)--(18:.89)--cycle;
+    \foreach \a in {90,162,234,306,18}{
+      \draw[wire] (0,0)--(\a:.89);
+      \fill (\a:.89) circle (1.9pt);
+    }
+    \fill[sea] (0,0) circle (2.2pt) node[above right=0pt,text=black] {$c$};
+  \end{scope}
+\end{tikzpicture}

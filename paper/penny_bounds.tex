@@ -1,0 +1,693 @@
+\documentclass[a4paper,11pt]{amsart}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tikz}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Independent sets in penny graphs},pdfauthor={Tom de Groot}}
+\definecolor{sea}{RGB}{0,101,109}
+\definecolor{rust}{RGB}{141,64,26}
+\tikzset{wire/.style={draw=black!68,line width=.48pt},
+  extra/.style={draw=rust,line width=.65pt,densely dashed},
+  joint/.style={draw=rust,fill=white,line width=.94pt}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\J}{\mathrm i\sqrt3}
+\newcommand{\ang}[1]{#1^\circ}
+\newcommand{\given}{\mid}
+\title{Independent sets in penny graphs}
+\author{Tom de Groot}
+\date{}
+\begin{document}
+\begin{abstract}
+Let $g(n)$ be the minimum independence number of a penny graph on $n$ vertices.
+We prove that $\lim_{n\to\infty}g(n)/n$ lies between $(5-\sqrt5)/10$ and
+$69/221=5/16-1/3536$.
+For the lower bound we couple Markov chains on paths to obtain a random
+independent set in which every vertex has probability $(5-\sqrt5)/10$ of inclusion.
+For the upper bound we construct a periodic packing with $442$ sites per cell
+whose square arrays of $M^2$ cells, after boundary deletions, have independence
+number exactly $138M^2$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Given $n$ points in the plane at pairwise distances at least one, how
+many can we always choose at pairwise distances strictly greater than one?
+This is Erd\H{o}s's problem~\cite{Bloom}. Write $G(P)$ for the graph on a
+finite set $P\subset\mathbb R^2$ at pairwise distances at least one, joining
+two points when their distance is one. Equivalently, $G(P)$ is the contact
+graph of the disks of diameter one centred at the points of $P$. Such graphs
+are called \emph{penny graphs}. In terms of the independence number $\alpha$,
+the quantity in question is $g(n)=\min_{|P|=n}\alpha(G(P))$.
+
+Placing two sets far apart gives $g(n+m)\le g(n)+g(m)$. In particular, if
+$n=qm+s$ with $0\le s<m$, then $g(n)\le qg(m)+s$. Taking the upper
+limit after division by $n$, and then the infimum over $m\ge1$, shows that
+$g(n)/n$ tends to $c=\inf_{m\ge1}g(m)/m$.
+The four colour theorem gives $c\ge1/4$ by planarity. Swanepoel~\cite{Sw}
+proved $c\ge8/31$, and Jeong~\cite{Jeong} obtained $c\ge5/19$.
+In the other direction, a construction of Pach and T\'oth~\cite{PT}
+gives $c\le5/16$.
+
+\begin{theorem}\label{main}
+Put $p=(5-\sqrt5)/10$. For every $n\ge1$ we have $g(n)\ge\lceil pn\rceil$,
+and
+\[
+  \frac{5-\sqrt5}{10}\ \le\ \lim_{n\to\infty}\frac{g(n)}n\
+    \le\ \frac{69}{221}=\frac5{16}-\frac1{3536}.
+\]
+\end{theorem}
+
+A triangular lattice suggests selecting points row by row. The difficulty
+for a general packing is that a row can end and another begin while both
+still have contacts with the same third row. We add just enough edges to
+make the contacts between rows fall into alternating paths. The conditional
+law needed at the beginning of each such path can vary with the choices
+already made. A coupling that allows this variation gives the lower bound
+even for arbitrary nonnegative vertex weights.
+
+For the upper bound we join small graphs along single vertices. The choice
+of which graph counts a shared vertex can depend on the independent set.
+This allows an extra edge in each local calculation. The resulting savings
+are small but persist in two independent directions of translation.
+
+\section{Rows and alternating paths}
+
+Fix $P$ and take generic orthogonal axes. We exclude horizontal and vertical
+contacts, contacts inclined at $\ang{30}$ to the horizontal, and equal
+abscissae of distinct contact midpoints. There are only finitely many
+directions to exclude, since two unit segments with the same midpoint
+would have all their ends on a circle of diameter one, on which separated
+points must be antipodal. Orient contacts inclined at less than $\ang{30}$
+to the horizontal to the right, and all others upwards. Call the latter
+\emph{cross contacts}. The angle between any two contacts at a point is
+at least $\ang{60}$. Thus a point has at most two upper neighbours by
+cross contacts, one on either side of the vertical, and similarly below.
+
+Join the two upper neighbours whenever both exist, and do the same for two
+lower neighbours, suppressing repeated edges. We call the rightward contacts
+and these added edges, directed to the right, \emph{steps}. We shall avoid
+selecting both ends of a step even when its length exceeds one.
+
+\begin{figure}[ht]
+\centering
+\input{rows}
+\caption{Three rows of the completed graph. Dashed segments are added steps,
+and the dotted ends are horizontal extensions. The vertical line passes
+through the midpoint of $uv$. At right, the region containing the step vectors.}
+\label{fig:rows}
+\end{figure}
+
+\begin{lemma}\label{rows}
+The completed graph is plane. Its steps form disjoint directed paths,
+called rows, including isolated vertices. With $h=\sqrt3/2$, each step
+has horizontal displacement in $(h,2h)$ and absolute slope less than
+$1/\sqrt3$.
+\end{lemma}
+\begin{proof}
+Write a step vector as $s(\cos\theta,\sin\theta)$. For an added step it
+is, up to reflection in the horizontal axis, the sum of two unit vectors
+at angles $-\gamma,\varphi$, with $\ang{30}<\gamma,\varphi<\ang{90}$.
+Thus $|\theta|=|\varphi-\gamma|/2<\ang{30}$ and
+$s=2\cos((\gamma+\varphi)/2)$. In particular $1\le s<\sqrt3$, by
+separation, and $s<2\cos(\ang{30}\pm\theta)$ for either sign since
+$(\gamma+\varphi)/2>\ang{30}+|\theta|$. These inequalities also hold
+for a rightward contact. They give the claimed horizontal displacement
+and slope. The absolute vertical displacement is less than $1/2$, since
+for an added step it is $|\sin\varphi-\sin\gamma|$.
+
+Every step vector lies in the interior of the Reuleaux triangle formed
+by the three closed unit disks centred at $A=(h,-1/2)$, $B=(h,1/2)$
+and $C=(2h,0)$ (Figure~\ref{fig:rows}). Indeed, the two cosine
+inequalities give the first two disk conditions. For the third, the
+squared distance to $C$ minus one is
+$s^2-2\sqrt3s\cos\theta+2<(s-1)(s-2)\le0$.
+This intersection has diameter one. To see this, take a unit direction
+in the sector spanned by $B-A,C-A$. The projection of any point of the
+intersection relative to $A$ lies in $[0,1]$ in this direction. The upper
+bound follows from the disk at $A$, and the lower from the nonnegative
+scalar products with $B-A,C-A$ given by the other two disks. The three
+such sectors and their negatives cover the circle. Two interior vectors
+therefore differ by less than one. Separation gives at most one successor
+and one predecessor at every point. Increasing abscissa rules out cycles.
+
+For any edge $uv$ of the completed graph and any other site $w$, expansion
+of the square gives, for $0\le t\le1$,
+\[
+ |w-((1-t)u+tv)|^2=(1-t)|w-u|^2+t|w-v|^2-t(1-t)|u-v|^2
+ \ge1-|u-v|^2/4>1/4 .
+\]
+Thus a unit edge cannot cross any edge, as one of its ends would be within
+$1/2$ of the crossing. Two steps of different rows cannot cross either.
+On their common horizontal projection the difference of ordinates is
+affine and varies by less than one, whereas at both ends its absolute
+value exceeds $1/2$ by the same estimate.
+\end{proof}
+
+Extend each row $D$ horizontally by $h/2$ at each end, and let $J_D$
+be its closed interval of abscissae. No extension reaches another row,
+by the last estimate, and two extensions cannot meet since $h<1$.
+Every site off $D$ is still at distance greater than $1/2$ from the
+extended row, since on an extension the distance is at least $1-h/2$.
+Order the rows so that on an overlap the lower row comes first.
+Indeed, a shortest directed cycle of these comparisons would have no
+chord. On a cycle of length at least four the two neighbours of an interval
+with smallest right endpoint both contain that endpoint, giving a chord.
+Three pairwise intersecting intervals have a common point, where vertical
+order is transitive.
+
+\begin{lemma}\label{mid}
+For an upward contact $uv$ let $t=(x_u+x_v)/2$. The rows of $u$ and $v$
+are distinct and occur in this order. No row $D$ strictly between them
+has $t\in J_D$.
+\end{lemma}
+\begin{proof}
+Both extended rows project onto $t$, since $|x_u-x_v|<h$. At $t$
+their heights differ from $y_u,y_v$, respectively, by less than
+$h/(2\sqrt3)=1/4$. As $y_v-y_u>1/2$, this proves the first assertion.
+A point of an intervening row at $t$ would lie between these two row
+heights. If its ordinate is in $[y_u,y_v]$, its distance to the nearer
+endpoint is at most $|u-v|/2=1/2$. Otherwise it differs from one endpoint
+by less than $1/4$ vertically and $h/2$ horizontally. Both alternatives
+contradict the distance estimate for extended rows.
+\end{proof}
+
+Process rows in this order. A processed site is \emph{active} while it
+has a contact to an unprocessed row. All its upward contacts go to the
+same row by construction, so they expire together. List the active sites
+by the leftmost midpoint abscissa of their pending contacts. This respects
+the order on each row, since successive sites are more than $h$ apart
+horizontally and midpoint displacements are less than $h/2$.
+
+When row $D$ is processed, all pending contacts into $D$ have midpoints
+over $J_D$. All other pending contacts have midpoints outside $J_D$ by
+Lemma~\ref{mid}. Hence the old list is of the form $L,M,H$, where $M$
+consists of the sites with contacts into $D$. The new list is $L,D',H$,
+where $D'$ is the subsequence of $D$ with upward contacts. The interval
+$J_D$ specifies the insertion position even when $M$ is empty.
+
+\begin{lemma}\label{alternation}
+The contacts from $M$ into $D$ split, in midpoint order, into alternating
+paths. Each path uses a consecutive part of $M$ on a single row and a
+consecutive part of $D$, in the respective row orders. The parts occur
+in the same order on both lists.
+\end{lemma}
+\begin{proof}
+The upper endpoints occur in row order by the spacing bound. If a lower
+site has two contacts, their upper ends are consecutive on $D$. Any
+intervening contact must use one of these two ends. Its lower site would
+then be on the same row as the first lower site, by the completion rule,
+contrary to the disjoint midpoint ranges of distinct sites of that row.
+Thus the contacts at either endpoint occupy one or two consecutive places
+in the edge list. Each connected component is consequently a run of edges
+in which successive edges share an end. The shared end alternates between
+rows, since no site has three contacts on one side. Each time an end
+changes, it moves one step along its row by construction. This proves the
+assertion, including a component consisting of one edge.
+\end{proof}
+
+\section{Coupling the rows}
+
+Set $r=(3-\sqrt5)/2$ and $a=1-r$, so that $a^2=r$ and $p=r/(1+r)$.
+On a path, write $1$ for selection and $0$ for omission. A \emph{path law}
+with start $x$ assigns probability $x$ to an initial one and thereafter
+uses the transition probabilities $T(0,1)=r$ and $T(1,1)=0$.
+The start $p$ makes the law stationary. The choice of $r$ comes from the
+following way of filling the spaces left by one path on the other.
+
+\begin{lemma}\label{couple}
+For any $x,y\in[0,r]$ the path laws with these starts can be coupled on
+any finite prefix of $X_0,Y_0,X_1,Y_1,\ldots$ so that the positions of
+any two ones differ by at least three.
+\end{lemma}
+\begin{proof}
+First take $x=y=r$. Sample the $X$ path, using one extra bit if necessary.
+Put $Y_{-1}=0$ and take
+\begin{equation}\label{greedy}
+ Y_i=(1-Y_{i-1})(1-X_i)(1-X_{i+1}).
+\end{equation}
+This ensures the required separation. To check the entire law of $Y$,
+we claim that conditional on its history through $Y_{i-1}$, the law of
+$X_i$ is $T(Y_{i-1},\cdot)$. This holds initially. The history is a
+function of $X_0,\ldots,X_i$, so the next transition from $X_i$ is
+unchanged. If $Y_{i-1}=1$, then $X_i=Y_i=0$ and $X_{i+1}$ has
+one-probability $r$. If $Y_{i-1}=0$, the pairs $00,01,10$ at
+$(X_i,X_{i+1})$ have probabilities $a^2,ar,r$, respectively. Only $00$
+gives $Y_i=1$, with probability $a^2=r$, and then $X_{i+1}=0$.
+Given $Y_i=0$, the chance of $X_{i+1}=1$ is $ar/(1-a^2)=r$.
+This proves the claim by induction and gives precisely the transitions
+of $Y$.
+
+A start $x$ is a mixture of the starts $r$ and $0$ with weights $x/r$
+and $1-x/r$. Mix separately on both paths. If both starts are zero,
+omit the first two zeros and use~\eqref{greedy} on the rest. If only
+$X_0$ is forced zero, begin with $Y_0,X_1$ in that order. Finally,
+if only $Y_0$ is forced zero, draw $X_0$ with start $r$. When $X_0=0$,
+begin afresh with $X_1,Y_1$. When $X_0=1$, put $X_1=0$ and begin
+with $Y_1,X_2$. In either case the tail starting at $Y_1$ has start $r$,
+and the continuation of $X$ is the one prescribed by $X_0$. The two
+zeros following an initial one ensure separation across the join.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\input{transfer}
+\caption{At left, a coupled alternating path. Filled sites are selected
+by the two chains, with $Y$ above $X$. At right, the update of the active
+list. The dashed part $M$ is replaced by the filled sites of $D$,
+those with contacts still to come.}
+\label{fig:transfer}
+\end{figure}
+
+\begin{proposition}\label{random}
+Every penny graph admits a random independent set in which each vertex
+has probability $p$ of inclusion.
+\end{proposition}
+\begin{proof}
+Maintain a joint law of all processed bits satisfying the independence
+constraints and having marginal $p$ at each site. In the marginal law
+on the active list, impose two further conditions. Given all earlier
+bits of the list, the chance of a one at the next site is at most $r$.
+If its immediate predecessor on its row is still active, the chance is
+exactly the transition probability from that predecessor, even if other
+rows intervene in the list. We condition only on events of positive
+probability. The empty list satisfies both conditions.
+
+At the step $L,M,H\longrightarrow L,D',H$ first draw $L$ with its old
+law. Couple $M$ to the whole of $D$ from left to right, using the paths
+of Lemma~\ref{alternation} and taking each site of $D$ without a lower
+contact as a step by itself. At a path, use for its lower start the old
+conditional probability of a one given $L$ and the prefix of $M$ already
+drawn. The two conditions give a start at most $r$ and the ordinary path
+transitions throughout this lower piece. For the upper start use $p$
+at the beginning of $D$ and otherwise the transition from the preceding
+bit of $D$. Apply Lemma~\ref{couple}, with the two roles in the order
+required by the path. Generate a lone upper site by its upper law.
+
+More explicitly, if $M_j,D_j$ are the pieces drawn at step $j$ and
+$M_{<j},D_{<j}$ the two prefixes, the conditional marginal laws satisfy
+\[
+\begin{aligned}
+ \mathcal L(M_j\given L,M_{<j},D_{<j})
+   &=\mathcal L_{\rm old}(M_j\given L,M_{<j}),\\
+ \mathcal L(D_j\given L,M_{<j},D_{<j})
+   &=\mathcal L_{\rm stat}(D_j\given D_{<j}).
+\end{aligned}
+\]
+Averaging out the opposite prefix in each line and applying the chain
+rule recovers the old law of $L,M$ and gives $D$ the stationary path
+law conditional on $L$. Every incoming contact is respected.
+
+Draw $H$ with its old conditional law given $L,M$, independently of $D$
+given $L,M$. We have preserved the full old boundary law. Draw all other
+processed bits with their old conditional law given that boundary. This
+preserves the entire old joint law, and no contact into $D$ has a lower
+endpoint outside $M$.
+
+It remains to check the conditions on $L,D',H$. On $L$ nothing changes.
+On $D'$ we see a subsequence of a stationary path given $L$. Mixing over
+skipped bits preserves the upper bound $r$, and the transition is exact
+when the predecessor is present. At a site of $H$, given $L,D'$ and the
+preceding part of $H$, the chance of a one is a mixture over $M$ of the
+old probabilities given $L,M$ and that same part of $H$, by the sampling
+rule for $H$. Each is at most $r$. A retained predecessor was already
+active and lies in $L$ or the preceding part of $H$, so in this case
+every term is the same transition from its known bit. This completes
+the induction.
+\end{proof}
+
+For any nonnegative weights on the vertices, the expected weight selected
+is $p$ times the total weight. With unit weights this proves the finite
+lower bound in Theorem~\ref{main}.
+
+\section{Joining blocks}
+
+A \emph{block} consists of a finite set of internal sites and a list of
+\emph{interface pairs} $(h,\ell)$. Here $h$ is a boundary site, $\ell$ is
+internal and $|h-\ell|=\sqrt3$. All boundary sites of a block are distinct
+and all sites are at pairwise distances at least one. Write $\widetilde G$
+for the graph of unit contacts of the block with the extra edges $h\ell$.
+
+To join two blocks, identify their boundary sites $h,h'$ at a chosen pair
+of interfaces, placing the corresponding $\ell,\ell'$ at distance one.
+In an assembly each interface is used at most once. We discard unused
+boundary sites and require that all remaining sites, after the prescribed
+identifications, are at pairwise distances at least one. Only the unit
+contacts are edges of the resulting penny graph.
+
+\begin{lemma}\label{join}
+The independence number of a finite assembly is at most the sum of the
+independence numbers of its augmented graphs $\widetilde G$.
+\end{lemma}
+\begin{proof}
+Assign each selected internal site to its own block. If $h$ is a selected
+shared site, at least one of $\ell,\ell'$ is absent since they are adjacent.
+Assign $h$ to a block on an absent side, breaking ties arbitrarily.
+The sites assigned to each block avoid all its extra edges as well as
+its unit contacts. Each selected site has been counted once.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\input{join}
+\caption{A join at $h$. The dashed edges have length $\sqrt3$. In the two
+cases at right, filled vertices are selected and the arrow assigns $h$ to
+the side with the unselected endpoint.}
+\label{fig:join}
+\end{figure}
+
+For a block with $a$ internal and $b$ boundary sites put $N=a+b/2$.
+If every interface is used, these $N$ sum to the number of sites.
+For a bound $k$ on $\alpha(\widetilde G)$ we measure the gain over
+$5/16$ by $5N-16k$. Our cell has two copies of each of $A,B,C,D,F,G$
+and one of $R$. The following counts explain the choice.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Type & Copies & $a$ & $b$ & $N$ & $k$ & $5N-16k$\\
+\midrule
+$A$ & 2 & 30 & 4 & 32 & 10 & 0\\
+$B,D$ & 4 & 31 & 2 & 32 & 10 & 0\\
+$C,F,G$ & 6 & 37 & 3 & $77/2$ & 12 & $1/2$\\
+$R$ & 1 & 18 & 2 & 19 & 6 & $-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The six copies in the third line gain three units and $R$ costs one.
+Thus $5\cdot442-16\cdot138=2$.
+
+Identify the plane with $\mathbb C$, write $I=\J$, $W=(1+I)/2$, and
+put $[j,q]=j+qW$. Most sites are on this triangular lattice. Five of
+the blocks also contain a chain of three diamonds, each consisting of
+two unit equilateral triangles with a common edge. For $|b-a|^2=13$
+put $z=(b-a)(19/26-I\sqrt{321}/78)$ and take the four tips
+\[
+ t_0=a,\qquad t_1=a+(3-I)z/6,\qquad t_2=a+z,\qquad t_3=b .
+\]
+Since $|z|^2=9$ and $|b-a-z|^2=3$, successive tips are at distance
+$\sqrt3$. For $i=0,1,2$ append the two points
+$(t_i+t_{i+1})/2\pm I(t_{i+1}-t_i)/6$. These ten sites form the
+chain $T(a,b)$.
+
+\begin{figure}[ht]
+\centering
+\input{blocks}
+\caption{The seven blocks in their local coordinates. Open circles are
+boundary sites. Dashed edges complete the augmented graphs.}
+\label{fig:blocks}
+\end{figure}
+
+In Table~\ref{sites}, $(l,r)$ denotes the sites $[j,q]$ for $l\le j\le r$.
+Read the intervals at $q=q_0,q_0+1,\ldots$ and add the indicated chain.
+Table~\ref{interfaces} gives the signed interfaces.
+
+\begin{table}[htbp]
+\centering
+\caption{Internal vertices of the seven block types.}
+\label{sites}
+\small
+\begin{tabular}{@{}lcll@{}}
+\toprule
+Type & $q_0$ & Row intervals in ascending order of $q$ & $a,b$ for $T(a,b)$ \\
+\midrule
+$A$ & $-2$ & $(1,3),(-1,3),(-2,2),(-3,1),(-3,1),(-3,0),(-3,-1)$ & none \\
+$B,D$ & $-4$ & $(0,2),(-1,2),(-1,2),(-1,2),(-1,1),(-2,-1),(-2,-2)$ & $[-3,2],[-2,-2]$ \\
+$C$ & $-2$ & $(-1,1),(-2,3),(-3,2),(-2,2),(-2,1),(-2,0)$ & $[-3,3],[-4,0]$ \\
+$F$ & $-2$ & $(0,2),(-3,2),(-3,2),(-2,2),(-2,2),(-2,-1)$ & $[-3,3],[-4,0]$ \\
+$G$ & $-2$ & $(-1,2),(-2,2),(-3,2),(-2,2),(-2,1),(-2,0)$ & $[-3,3],[-4,0]$ \\
+$R$ & $-5$ & $(1,3),(0,3),(0,3),(0,3),(0,2)$ & none \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Interface pairs and orientation signs.}
+\label{interfaces}
+\small
+\begin{tabular}{@{}lrrr@{\qquad\qquad}lrrr@{}}
+\toprule
+Pair & $h$ & $\ell$ & $e$ & Pair & $h$ & $\ell$ & $e$ \\
+\midrule
+$A_0$ & $(-2,-1)$ & $[-3,1]$ & $-1$ & $C_0,G_0$ & $(2,2)$ & $[0,3]$ & $1$ \\
+$A_1$ & $(2,1)$ & $[3,-1]$ & $-1$ & $C_1$ & $(2,-2)$ & $[3,-1]$ & $1$ \\
+$A_2$ & $(2,-3)$ & $[3,-2]$ & $1$ & $C_2,G_2$ & $(-3,-1)$ & $[-1,-2]$ & $1$ \\
+$A_3$ & $(-3,5)$ & $[-1,4]$ & $-1$ & $F_0$ & $(-1,-2)$ & $[-3,-1]$ & $-1$ \\
+$B_0,D_0$ & $(0,1)$ & $[-2,2]$ & $1$ & $F_1$ & $(0,3)$ & $[2,2]$ & $-1$ \\
+$B_1$ & $(1,-5)$ & $[2,-4]$ & $1$ & $F_2$ & $(3,-1)$ & $[2,-2]$ & $-1$ \\
+$D_1$ & $(2,-5)$ & $[0,-4]$ & $-1$ & $G_1$ & $(3,-2)$ & $[2,0]$ & $1$ \\
+$R_0$ & $(0,0)$ & $[2,-1]$ & $-1$ & $R_1$ & $(3,-6)$ & $[1,-5]$ & $-1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{local}
+The augmented graphs of $A,B,D$ have independence number at most $10$,
+those of $C,F,G$ at most $12$, and that of $R$ at most $6$.
+\end{lemma}
+\begin{proof}
+Only four graphs need be considered. In the coordinates of the tables,
+the map $[2,-5]\mapsto[1,-5]$ fixing all other sites takes the augmented
+graph of $D$ to that of $B$. Similarly $[3,-2]\mapsto[3,-1]$ takes
+$G$ to $C$. The identity on coordinates takes $F$ to $C$, interchanging
+some internal and boundary roles. To check this, form all squared distances
+by the arithmetic of Lemma~\ref{separation}. None is below one for distinct
+sites. There are $79,70,88,43$ unit pairs for $A,B,C,R$, respectively.
+After adjoining the extra edges, the edge lists agree under the indicated
+maps.
+
+We use vertex folding. If a vertex $v$ has just three neighbours inducing
+a path $x,p,y$, delete $v,p$ and identify $x,y$ to a vertex $w$ with
+the union of their remaining neighbourhoods. This decreases the independence
+number by exactly one. Indeed, an independent set contains at most one
+of the four vertices unless it contains both $x,y$. In the latter case
+replace them by $w$, and otherwise discard the intersection with the four
+vertices. Conversely, in the folded graph replace $w$ by $x,y$ if it
+is selected, and add $v$ if it is not.
+
+\begin{figure}[ht]
+\centering
+\input{fold}
+\caption{Folding at $v$ and the two subgraphs used after folding.
+The vertex $w$ inherits the neighbours of $x$ and $y$ outside the diamond.
+The centre of the $5$-wheel has coefficient two.}
+\label{fig:fold}
+\end{figure}
+
+Number the sites from zero, first the lattice sites of Table~\ref{sites}
+in increasing order of $q$, then $j$ within each row. Follow these by
+$t_0,\ldots,t_3$ and the three pairs in order, plus sign first, if a
+chain is present. Last come the boundary sites in index order. Fold at
+the least label of degree three until no such label remains, keeping the
+smaller of the two identified labels. In each step the three neighbours
+induce the required path. For example, the first vertex folded in $A$
+is $30$, the boundary site of $A_0$. Its neighbours induce the path
+$3,8,13$, so we delete $30,8$ and identify $3,13$ under the label $3$.
+
+In the reduced graph let $z$ be the indicator of an independent set.
+For each triangle $ijk$ use $z_i+z_j+z_k\le1$. For each vertex $c$
+whose neighbours induce a $5$-cycle use the $5$-wheel inequality
+$2z_c+\sum_{j\sim c}z_j\le2$. Indeed, at most two vertices of the cycle
+can be selected and selecting $c$ excludes them all.
+Table~\ref{dual} gives integer multipliers for these inequalities.
+Each digit is one multiplier. Order triangles lexicographically by
+increasing triples and wheel centres by increasing label.
+\begin{table}[htbp]
+\centering
+\caption{The dual inequalities after $f$ folds. The reduced graph has
+$m$ vertices and the weighted right side is $b$.}
+\label{dual}
+\small
+\begin{tabular}{@{}lrrrlrl@{}}
+\toprule
+Type & $f$ & $m$ & $b$ & Triangles & Wheels & Centres\\
+\midrule
+$A$&3&25&63&\texttt{30100400000040030100002230044000140203}&\texttt{1340021}&$5,6,9,12,14,24,25$\\
+$B$&5&18&47&\texttt{3231420104330450001140}&\texttt{003}&$4,5,19$\\
+$C$&5&25&63&\texttt{400400100000010044031201210200031403}&\texttt{43112}&$3,6,13,18,22$\\
+$R$&4&8&20&\texttt{4040000004}&\texttt{04}&$8,9$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Summing gives $8\sum_i z_i\le b$ in each case. To reproduce the
+coefficient check, start a counter at zero at every remaining label.
+For each increasing triple with all three edges add the next triangle
+digit to its three counters. At each listed centre add twice the wheel
+digit to its counter and the digit to each neighbour's counter.
+All counters end at eight. Thus $f+\lfloor b/8\rfloor$ bounds the original
+independence number, giving $10,10,12,6$, respectively.
+\end{proof}
+
+\section{The periodic packing}
+
+We give the placements explicitly. To attach a new block at its interface
+$(h',\ell',f)$ to a placed interface $(h,\ell,e)$, including their signs,
+apply the isometry
+\begin{equation}\label{motion}
+ z\longmapsto h+(\ell-h)\frac{15-eI\sqrt{33}}{18}\,
+       \psi\left(\frac{z-h'}{\ell'-h'}\right),
+\end{equation}
+where $\psi$ is the identity for $-ef=1$ and complex conjugation otherwise.
+Multiply all signs of the new block by $-ef$. The middle factor has
+modulus one and real part $5/6$. Hence $h'$ goes to $h$ and the squared
+distance from the image of $\ell'$ to $\ell$ is $3(2-2\cdot5/6)=1$.
+
+Start with $G$ as given in the tables. Attach five blocks in the order
+\[
+  (G_2,F_2),\quad (F_0,A_3),\quad (A_0,C_2),\quad
+  (A_2,B_0),\quad (F_1,D_1),
+\]
+moving the second block of each pair. The pair $(G_1,C_1)$ now closes.
+Write $h_P$ for the placed boundary site of interface $P$. Make a copy
+of these six blocks by the half-turn $z\mapsto h_{G_0}+h_{C_0}-z$,
+denoting images by bars. Join $(G_0,\bar C_0)$ and $(C_0,\bar G_0)$.
+Finally attach $R$ by $(A_1,R_0)$. There are now $15$ joins in the cell.
+
+Set $U=h_{B_1}-h_{D_0}$ and $V=h_{R_1}-h_{\bar A_1}$. Repeat the cell
+by the translations $mU+nV$, $m,n\in\Z$, and make the joins
+\begin{equation}\label{across}
+ (B_1,D_0+U),\qquad(\bar D_0,\bar B_1+U),\qquad
+ (R_1,\bar A_1+V)
+\end{equation}
+and their translates. Each interface occurs once. The $442$ representatives
+are the $424$ internal sites, the $15$ sites shared within the cell and
+the \emph{first} boundary site of each pair in~\eqref{across}.
+
+Rotate by multiplying by $W-1$ so that
+the first period is vertical. The periods become
+\[
+ u=I\left(12+\frac{2\sqrt{33}}9\right),\qquad
+ v=\frac{277+13\sqrt{33}}{12}+I\frac{141-23\sqrt{33}}{36}.
+\]
+
+\begin{figure}[htbp]
+\centering
+\input{cell}
+\caption{One cell and parts of its neighbours, drawn to scale.
+The $442$ representatives comprise $18$ open circles at joins, $138$
+large solid dots forming the independent set, and $286$ small solid dots.
+Pale segments continue the packing across the cell boundary.}
+\label{fig:cell}
+\end{figure}
+
+\begin{lemma}\label{separation}
+The prescribed joins identify the indicated sites and place the corresponding
+internal endpoints at unit distance. The distance from $P_i$ to
+$P_j+mu+nv$ is at least one for all representatives $P_i,P_j$ and
+$m,n\in\Z$, unless $i=j$ and $m=n=0$.
+\end{lemma}
+\begin{proof}
+We detail the finite arithmetic check. Use coordinates $x+yI$ with
+$x,y\in\Q(\sqrt{33},\sqrt{321})$ and squared norm $x^2+3y^2$. The
+division in~\eqref{motion} uses $(\ell'-h')^{-1}=\overline{\ell'-h'}/3$.
+For the sign of $a+b\sqrt d$ first compare the signs of $a,b$ in the
+preceding field, removing $\sqrt{321}$ before $\sqrt{33}$. For opposite
+signs the answer is $\operatorname{sgn}(a)\operatorname{sgn}(a^2-db^2)$.
+This reduces all tests to rational arithmetic.
+
+For each of the $18$ pairs, including the six half-turn images, subtract
+the two boundary coordinates and separately the two internal coordinates,
+adding the indicated translation to the second block first. The squared
+norms are $0,1$, respectively, for each pair. In the rotated coordinates
+one obtains $-17\le x\le15$ and $-7\le y\le11$ for the representatives.
+The periods satisfy $u_x=0$, $u_y>13$, $v_x>29$ and $0<v_y<1$. Thus
+they are independent. If $|n|\ge2$, the first coordinate alone separates
+the cells by more than $58-32>1$. If $|n|\le1$ and $|m|\ge2$, the second
+coordinate separates them by more than $26-1-18>1$.
+
+For completeness the remaining calculation is given below. Write the
+rotated representatives in any order as $P_i=x_i+y_iI$. For each shift
+in the table, run over all ordered pairs $i,j$, restricting to $i<j$
+for the zero shift. With $X=x_i-x_j-mu_x-nv_x$ and
+$Y=y_i-y_j-mu_y-nv_y$, count the signs of $X^2+3Y^2-1$.
+Reversing the pair accounts for the opposite shift.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$(m,n)$ & $(0,0)$ & $(0,1)$ & $(1,-1)$ & $(1,0)$ & $(1,1)$\\
+\midrule
+Negative & 0 & 0 & 0 & 0 & 0\\
+Zero & 1016 & 4 & 0 & 7 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+To shorten the calculation, for each coordinate $t$ of a representative
+or period choose an integer $k$ with $|St-k|<1$, where $S=10^8$.
+Check both inequalities by the sign rule.
+If $A,B$ are the resulting integer approximations to $SX,SY$, the errors
+are at most $2+|m|+|n|\le4$. Whenever
+$\max(0,|A|-4)^2+3\max(0,|B|-4)^2>S^2$ the sign is positive.
+Only the $1\,027$ zero entries then need the full calculation.
+\end{proof}
+
+\begin{proposition}\label{patches}
+For every positive integer $M$ there is a penny graph $G_M$ with
+$442M^2-3M$ vertices and independence number $138M^2$.
+\end{proposition}
+\begin{proof}
+Keep the blocks in cells $0\le m,n<M$ and keep a shared site only
+when both incident blocks remain. By Lemma~\ref{separation} this gives
+a packing. Each cell retains its $424$ internal and $15$ locally shared
+sites. There are $2M(M-1)$ further joins along $u$ and $M(M-1)$ along
+$v$, giving $439M^2+3M(M-1)=442M^2-3M$ sites. Lemmas~\ref{join}
+and~\ref{local} give $\alpha(G_M)\le(6\cdot10+6\cdot12+6)M^2=138M^2$.
+
+For equality take the following internal labels before folding, using
+the same local coordinates in $D$ as in $B$, and in $F,G$ as in $C$.
+\begin{center}
+\begin{tabular}{@{}ll@{\qquad}ll@{}}
+$A$ & $0,3,6,10,14,17,20,23,26,28$ &
+$C$ & $2,4,7,9,12,15,19,22,24,31,34,35$\\
+$B$ & $1,3,6,8,14,16,18,25,28,29$ &
+$R$ & $1,3,6,8,13,15$
+\end{tabular}
+\end{center}
+Mark their images in all copies (Figure~\ref{fig:cell}). Restricting the
+zero counts of Lemma~\ref{separation} to pairs with both endpoints marked
+gives zero in each of the five columns. Thus the $138$ marked sites per
+cell form an independent set under all translations. All survive the
+boundary deletions.
+\end{proof}
+
+We conclude that $c\le\lim_{M\to\infty}138M^2/(442M^2-3M)=69/221$.
+Together with Proposition~\ref{random} this proves Theorem~\ref{main}.
+
+\medskip
+\noindent\textit{Verification.}
+The accompanying program \texttt{verify\_rows.py} checks the transition
+identities of Lemma~\ref{couple} in $\Q(\sqrt5)$.
+The program \texttt{verify\_69\_221.py} constructs the packing from the
+tables and checks the folds, multipliers, joins, separation and marked set.
+An independent calculation in \texttt{audit.py} starts from the integer
+coordinates in \texttt{data442.txt} and uses vertex deletion for the
+local bounds. All three use only the Python standard library.
+The Lean proof of \texttt{Penny.sharp\_patches} uses clique covers and
+case splits for the local bounds. The targets \texttt{Erdos1066.lower},
+\texttt{Erdos1066.upper} and \texttt{Erdos1066.bounds} in the companion
+project concern the numerical bounds of Theorem~\ref{main}. The assertion
+about individual inclusion probabilities in Proposition~\ref{random} is
+stronger than the numerical lower bound.
+
+\begin{thebibliography}{9}
+\bibitem{Bloom}
+T.~F.~Bloom, \emph{Erd\H{o}s problem \#1066},
+\url{https://www.erdosproblems.com/1066}.
+
+\bibitem{Jeong}
+M.~Jeong, \emph{A self-contained $\lceil5n/19\rceil$ lower bound for
+the independence number of penny graphs, with Lean 4 verification and
+a sharpness barrier}, \href{https://hexagonmath.org/2612.00190v1}{Hexagon 2612.00190v1} (2026).
+
+\bibitem{PT}
+J.~Pach and G.~T\'oth, \emph{On the independence number of coin graphs},
+Geombinatorics \textbf{6} (1996), no.~1, 30--33.
+
+\bibitem{Sw}
+K.~J.~Swanepoel, \emph{Independence numbers of planar contact graphs},
+Discrete Comput.\ Geom.\ \textbf{28} (2002), 649--670.
+\end{thebibliography}
+\end{document}

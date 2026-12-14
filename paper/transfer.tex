@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=.91cm,y=.91cm,font=\small,line cap=round]
+  \draw[wire] (0,0)--(5,0) (.5,.866)--(4.5,.866);
+  \foreach \i in {0,...,4}
+    \draw[sea,semithick] (\i,0)--(\i+.5,.866)--(\i+1,0);
+  \foreach \i in {0,...,5}{
+    \draw[fill=white] (\i,0) circle (2pt) node[below=2pt] {$X_{\i}$};
+  }
+  \foreach \i in {0,...,4}{
+    \draw[fill=white] (\i+.5,.866) circle (2pt) node[above=2pt] {$Y_{\i}$};
+  }
+  \foreach \i in {0,3} \fill (\i,0) circle (2.3pt);
+  \foreach \i in {1,4} \fill[sea] (\i+.5,.866) circle (2.4pt);
+  \begin{scope}[shift={(7.25,0)}]
+    \draw[black!55] (0,0)--(1.2,0) (5.1,0)--(6.3,0);
+    \draw[black!55,dashed] (1.2,0)--(5.1,0);
+    \draw[sea,semithick] (1.2,0)--(1.75,1.05)--(4.55,1.05)--(5.1,0);
+    \foreach \x in {0,.6,1.2,1.95,2.75,3.55,4.35,5.1,5.7,6.3}
+      \fill (\x,0) circle (1.7pt);
+    \foreach \x in {1.75,2.45,3.15,3.85,4.55}
+      \draw[sea,fill=white] (\x,1.05) circle (1.9pt);
+    \foreach \x in {1.75,3.15,3.85} \fill[sea] (\x,1.05) circle (2.1pt);
+    \foreach \x/\name in {.6/L,3.15/M,5.7/H} \node[below=2pt] at (\x,0) {$\name$};
+    \node[above=2pt] at (3.15,1.05) {$D$};
+    \draw[->,thin] (3.15,.18)--(3.15,.86);
+  \end{scope}
+\end{tikzpicture}
