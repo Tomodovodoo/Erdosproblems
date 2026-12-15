@@ -665,12 +665,16 @@ tables and checks the folds, multipliers, joins, separation and marked set.
 An independent calculation in \texttt{audit.py} starts from the integer
 coordinates in \texttt{data442.txt} and uses vertex deletion for the
 local bounds. All three use only the Python standard library.
-The Lean proof of \texttt{Penny.sharp\_patches} uses clique covers and
-case splits for the local bounds. The targets \texttt{Erdos1066.lower},
-\texttt{Erdos1066.upper} and \texttt{Erdos1066.bounds} in the companion
-project concern the numerical bounds of Theorem~\ref{main}. The assertion
-about individual inclusion probabilities in Proposition~\ref{random} is
-stronger than the numerical lower bound.
+The companion Lean~4 project proves Theorem~\ref{main} in
+\texttt{Erdos1066.lower}, \texttt{Erdos1066.upper} and
+\texttt{Erdos1066.bounds}. All three passed the Palomar Comparator
+checks with the Lean kernel, NanoDa and con-ron.
+For the lower bound the formal proof uses inequalities
+between finite averages to bound the size of an independent set directly.
+The stronger assertion about individual inclusion probabilities in
+Proposition~\ref{random} is proved here only. For the upper bound,
+\texttt{Penny.sharp\_patches} proves Proposition~\ref{patches} using
+clique covers and case splits for the local bounds.
 
 \begin{thebibliography}{9}
 \bibitem{Bloom}
