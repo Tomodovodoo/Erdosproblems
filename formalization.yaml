@@ -1,0 +1,143 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Independent sets in penny graphs"
+  description: >-
+    For n points of the Euclidean plane at pairwise distances at least one,
+    let g(n) be the largest size of a subset at pairwise distances strictly
+    greater than one that is guaranteed in every configuration. We prove
+    g(n) ≥ ⌈pn⌉ for p = (5 − √5)/10. The limit of g(n)/n exists and lies
+    between p and 69/221 = 5/16 − 1/3536. The lower bound uses an ordered
+    sweep of rows and a coupling inequality for finite paths. The upper
+    bound uses a periodic packing with 442 sites per cell.
+  authors: ["Tom de Groot"]
+  responsible_maintainers: ["Tom de Groot"]
+  # Proposed for this local draft. Confirm the licence before publication.
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["05C69", "05C62", "52C15"]
+
+sources:
+  - title: "Independent sets in penny graphs"
+    authors: ["Tom de Groot"]
+    type: "paper"
+    location: "paper/penny_bounds.pdf, Theorem 1 and Proposition 10"
+    relationship: "formalizes"
+    note: >-
+      The manuscript and the formalization were developed together from
+      working notes dated 14 December 2026. The numerical statements are
+      the common target. The formalized averaging argument is described
+      under fidelity.
+  - title: "An independent set of density (5 − √5)/10 in every penny graph"
+    type: "other"
+    id: "sha256:3268d6336bfe684899e6f984795e39faefbaa0d99422aecee2d9422d68d8bed9"
+    location: "Working note golden_row_bound_2026-12-14.md, sections 1–3"
+    relationship: "adapts"
+    note: "The note gives the path coupling and the moving boundary argument in probabilistic form."
+  - title: "Erdős Problem #1066"
+    authors: ["Thomas F. Bloom"]
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem proposer"
+    type: "web discussion"
+    id: "https://www.erdosproblems.com/1066"
+    relationship: "background"
+    note: "The source of the extremal question and the distance conventions."
+
+related_formalizations:
+  - id: "sha256:c03434c39101d6123105019b62973c528ce21e7120de1d63e4e7e097e864d389"
+    relationship: "builds-on"
+    note: >-
+      The standalone PennyUpper.lean for the 442-site construction was
+      checked on Lean 4.28.0 and reorganized into Penny.Basic and the
+      Penny.Upper modules. It supplies no lower bound for arbitrary
+      configurations.
+  - id: "https://hexagonmath.org/2612.00190v1"
+    relationship: "independent"
+    note: "M. Jeong's paper reports a Lean proof of the earlier 5/19 lower bound. No part of it is imported."
+
+status:
+  scope: >-
+    The public results cover the finite numerical lower bound for all
+    natural n, the limit, both endpoints of the interval and the exact
+    saving over 5/16. The exact limiting value remains undetermined.
+    No weighted statement or assertion about the individual inclusion
+    probabilities of a random set is made in the formalization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Erdos1066.bounds"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.3-astra"]
+      framework: "OpenAI Codex in T3 Code"
+      tool_setup: >-
+        AI agents used Lean, Mathlib, Lake, local Python scripts and
+        Comparator. The local mathematical sources included a complete
+        standalone upper proof and an informal lower proof.
+      cost:
+        wall_time: "Total across the research and formalization stages was not tracked."
+        spend_usd: "not tracked"
+        hardware: "Local Windows and Linux builds, with remote model inference."
+      prompting_notes: >-
+        Audit the proposed bounds, prove a fully justified lower bound,
+        check the finite construction, and compare the combined statement
+        using only the three standard axioms.
+  spend_usd: "not tracked"
+  notes: >-
+    Tom de Groot directed the project. AI contributed to the mathematical
+    arguments, formal proof development, code organization, tests, and
+    writing. Codex constructed the finite averaging proof, formalized
+    the row geometry and sweep, and adapted the earlier upper proof.
+    The Python calculations are independent checks and carry no proof
+    authority in Lean. Detailed model and cost records for the earlier
+    research are unavailable.
+
+fidelity:
+  divergences: >-
+    The finite theorem also includes n = 0. The lower proof compares
+    finite averages of optimal continuation values instead of constructing
+    the full probability distribution in the manuscript. It allows ties
+    between midpoint abscissae, and allows additional short horizontal
+    links between sites. The upper proof verifies local independent-set
+    bounds by clique covers and case splits. The formal statements are
+    numerical and require no unproved geometric hypotheses.
+
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: >-
+    The distance conventions, quantifiers, extremal characterization,
+    finite rounding and limiting statements were checked against the
+    mathematical sources. Both toolchains accepted the solution and the
+    advertised theorems use only the listed axioms. No independent human
+    peer review or determination of priority is claimed.
+
+alignment:
+  namespace: "Erdos1066"
+  statements:
+    - source: "Theorem 1, finite lower bound"
+      lean: "Erdos1066.lower"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1, upper bound and exact improvement over 5/16"
+      lean: "Erdos1066.upper"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1, existence and interval for the limit"
+      lean: "Erdos1066.bounds"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: "Lean, Mathlib, the Palomar Registry template, and the developers of Comparator, NanoDa and con-ron."
