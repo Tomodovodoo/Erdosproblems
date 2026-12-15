@@ -1,0 +1,15 @@
+import Solution
+
+#print axioms Penny.Example.placed
+#print axioms Penny.Example.certificate
+#print axioms Penny.sharp_patches
+#print axioms Penny.improved_upper
+#print axioms Penny.extremal
+#print axioms Penny.Rows.Interface.paired
+#print axioms Penny.Rows.Frame.independent
+#print axioms Penny.golden_lower
+#print axioms Penny.golden_limit
+#print axioms Erdos1066.g_eq
+#print axioms Erdos1066.upper
+#print axioms Erdos1066.lower
+#print axioms Erdos1066.bounds

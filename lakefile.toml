@@ -1,0 +1,20 @@
+name = "Penny"
+version = "0.1.0"
+moreLeanArgs = ["-s65536"]
+defaultTargets = ["Penny", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0-rc2"
+
+[[lean_lib]]
+name = "Penny"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
