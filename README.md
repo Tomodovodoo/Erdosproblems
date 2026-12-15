@@ -132,5 +132,9 @@ pdflatex -halt-on-error penny_bounds.tex
 
 Tom de Groot directed the project. AI agents contributed to the mathematics,
 Lean development, calculations and manuscript. [formalization.yaml](formalization.yaml)
-records the sources, automation and review status. The [Apache-2.0 license](LICENSE)
-is proposed for this local snapshot and awaits approval before publication.
+records the sources, automation and review status.
+
+## License
+
+This repository is licensed under the [Apache License, Version 2.0](LICENSE)
+(SPDX identifier `Apache-2.0`).

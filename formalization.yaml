@@ -13,7 +13,6 @@ project:
     bound uses a periodic packing with 442 sites per cell.
   authors: ["Tom de Groot"]
   responsible_maintainers: ["Tom de Groot"]
-  # Proposed for this local draft. Confirm the licence before publication.
   license: "Apache-2.0"
 
 classification:
