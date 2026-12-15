@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Independent sets in penny graphs"
+  name: "Tighter upper and lower bounds on independent sets in penny graphs"
   description: >-
     For n points of the Euclidean plane at pairwise distances at least one,
     let g(n) be the largest size of a subset at pairwise distances strictly
@@ -21,7 +21,7 @@ classification:
   msc2020: ["05C69", "05C62", "52C15"]
 
 sources:
-  - title: "Independent sets in penny graphs"
+  - title: "Tighter upper and lower bounds on independent sets in penny graphs"
     authors: ["Tom de Groot"]
     type: "paper"
     location: "paper/penny_bounds.pdf, Theorem 1 and Proposition 10"
