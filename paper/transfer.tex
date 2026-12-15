@@ -1,26 +1,59 @@
-\begin{tikzpicture}[x=.91cm,y=.91cm,font=\small,line cap=round]
-  \draw[wire] (0,0)--(5,0) (.5,.866)--(4.5,.866);
+\begin{tikzpicture}[x=.96cm,y=.96cm,font=\small,line cap=round]
+  % Left panel: Coupled alternating path with golden Markov transitions
+  \draw[sea,thick,dashed] (0,0)--(5,0) (.5,.92)--(4.5,.92);
   \foreach \i in {0,...,4}
-    \draw[sea,semithick] (\i,0)--(\i+.5,.866)--(\i+1,0);
+    \draw[wire,line width=.65pt] (\i,0)--(\i+.5,.92)--(\i+1,0);
+
+  % Greedy coupling order arrows along first few alternating edges
+  \draw[->,rust,thin,shorten >=4pt,shorten <=4pt] (0,0)--(.5,.92);
+  \draw[->,rust,thin,shorten >=4pt,shorten <=4pt] (.5,.92)--(1,0);
+  \draw[->,rust,thin,shorten >=4pt,shorten <=4pt] (1,0)--(1.5,.92);
+  \draw[->,rust,thin,shorten >=4pt,shorten <=4pt] (1.5,.92)--(2,0);
+
+  % Vertices (open = 0, filled black = selected on X, filled sea = selected on Y)
   \foreach \i in {0,...,5}{
-    \draw[fill=white] (\i,0) circle (2pt) node[below=2pt] {$X_{\i}$};
+    \draw[fill=white,line width=.6pt] (\i,0) circle (2.3pt) node[below=3pt] {$X_{\i}$};
   }
   \foreach \i in {0,...,4}{
-    \draw[fill=white] (\i+.5,.866) circle (2pt) node[above=2pt] {$Y_{\i}$};
+    \draw[sea,fill=white,line width=.6pt] (\i+.5,.92) circle (2.3pt) node[above=3pt] {$Y_{\i}$};
   }
-  \foreach \i in {0,3} \fill (\i,0) circle (2.3pt);
-  \foreach \i in {1,4} \fill[sea] (\i+.5,.866) circle (2.4pt);
-  \begin{scope}[shift={(7.25,0)}]
-    \draw[black!55] (0,0)--(1.2,0) (5.1,0)--(6.3,0);
-    \draw[black!55,dashed] (1.2,0)--(5.1,0);
-    \draw[sea,semithick] (1.2,0)--(1.75,1.05)--(4.55,1.05)--(5.1,0);
-    \foreach \x in {0,.6,1.2,1.95,2.75,3.55,4.35,5.1,5.7,6.3}
-      \fill (\x,0) circle (1.7pt);
-    \foreach \x in {1.75,2.45,3.15,3.85,4.55}
-      \draw[sea,fill=white] (\x,1.05) circle (1.9pt);
-    \foreach \x in {1.75,3.15,3.85} \fill[sea] (\x,1.05) circle (2.1pt);
-    \foreach \x/\name in {.6/L,3.15/M,5.7/H} \node[below=2pt] at (\x,0) {$\name$};
-    \node[above=2pt] at (3.15,1.05) {$D$};
-    \draw[->,thin] (3.15,.18)--(3.15,.86);
+  \foreach \i in {0,3} \fill (\i,0) circle (2.5pt);
+  \foreach \i in {1,4} \fill[sea] (\i+.5,.92) circle (2.5pt);
+
+  % Compact legend / transition note beneath left panel
+  \node[font=\scriptsize,black!72] at (2.5,-0.98)
+    {Row law: $1\xrightarrow{\;0\;}0\xrightarrow{\;r\;}1$, \; marginal $p=\frac{5-\sqrt5}{10}$};
+
+  % Right panel: Active-frontier update L, M, H -> L, D', H
+  \begin{scope}[shift={(6.85,-0.08)}]
+    % Active frontier L (left) and H (right)
+    \draw[black!72,thick] (0,0)--(1.2,0) (4.9,0)--(6.1,0);
+    % Retired contiguous block M
+    \draw[rust,thick,dashed] (1.2,0)--(4.9,0);
+    % New row D above M with cross-contacts
+    \draw[sea,thick] (1.65,1.02)--(4.45,1.02);
+    \draw[wire,line width=.55pt]
+      (1.2,0)--(1.65,1.02)--(1.95,0)--(2.35,1.02)--(2.7,0)--(3.05,1.02)--(3.45,0)--(3.75,1.02)--(4.2,0)--(4.45,1.02)--(4.9,0);
+    % Future contacts leaving D' upward
+    \foreach \x in {1.65,3.05,3.75}
+      \draw[sea!65,densely dotted,line width=.65pt] (\x,1.02)--(\x+.18,1.42) (\x,1.02)--(\x-.18,1.42);
+
+    % Vertices on lower frontier
+    \foreach \x in {0,.6,1.2,4.9,5.5,6.1}
+      \fill (\x,0) circle (1.8pt);
+    \foreach \x in {1.95,2.7,3.45,4.2}
+      \draw[rust,fill=white,line width=.6pt] (\x,0) circle (1.9pt);
+
+    % Vertices on D (filled sea = D' retained in active list)
+    \foreach \x in {1.65,2.35,3.05,3.75,4.45}
+      \draw[sea,fill=white,line width=.65pt] (\x,1.02) circle (2.1pt);
+    \foreach \x in {1.65,3.05,3.75}
+      \fill[sea] (\x,1.02) circle (2.2pt);
+
+    % Labels
+    \node[below=3pt] at (.6,0) {$L$};
+    \node[below=3pt,rust] at (3.05,0) {$M$ (retired)};
+    \node[below=3pt] at (5.5,0) {$H$};
+    \node[above=5pt,sea] at (3.05,1.32) {$D$ (filled $= D'$)};
   \end{scope}
 \end{tikzpicture}

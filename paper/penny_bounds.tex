@@ -492,34 +492,16 @@ For each triangle $ijk$ use $z_i+z_j+z_k\le1$. For each vertex $c$
 whose neighbours induce a $5$-cycle use the $5$-wheel inequality
 $2z_c+\sum_{j\sim c}z_j\le2$. Indeed, at most two vertices of the cycle
 can be selected and selecting $c$ excludes them all.
-Table~\ref{dual} gives integer multipliers for these inequalities.
-Each digit is one multiplier. Order triangles lexicographically by
-increasing triples and wheel centres by increasing label.
-\begin{table}[htbp]
-\centering
-\caption{The dual inequalities after $f$ folds. The reduced graph has
-$m$ vertices and the weighted right side is $b$.}
-\label{dual}
-\small
-\begin{tabular}{@{}lrrrlrl@{}}
-\toprule
-Type & $f$ & $m$ & $b$ & Triangles & Wheels & Centres\\
-\midrule
-$A$&3&25&63&\texttt{30100400000040030100002230044000140203}&\texttt{1340021}&$5,6,9,12,14,24,25$\\
-$B$&5&18&47&\texttt{3231420104330450001140}&\texttt{003}&$4,5,19$\\
-$C$&5&25&63&\texttt{400400100000010044031201210200031403}&\texttt{43112}&$3,6,13,18,22$\\
-$R$&4&8&20&\texttt{4040000004}&\texttt{04}&$8,9$\\
-\bottomrule
-\end{tabular}
-\end{table}
 
-Summing gives $8\sum_i z_i\le b$ in each case. To reproduce the
-coefficient check, start a counter at zero at every remaining label.
-For each increasing triple with all three edges add the next triangle
-digit to its three counters. At each listed centre add twice the wheel
-digit to its counter and the digit to each neighbour's counter.
-All counters end at eight. Thus $f+\lfloor b/8\rfloor$ bounds the original
-independence number, giving $10,10,12,6$, respectively.
+For $A,B,C,R$, folding performs $f=3,5,5,4$ reductions, leaving reduced
+graphs on $m=25,18,25,8$ vertices, respectively. In each case there exist
+nonnegative integer multipliers on the triangles and $5$-wheels whose
+weighted sum is $8\sum_i z_i\le b$, with every remaining vertex having
+coefficient exactly $8$ and right-hand sides $b=63,47,63,20$,
+respectively. Thus $f+\lfloor b/8\rfloor$ bounds the original
+independence number, giving $10,10,12,6$. The explicit integer
+multipliers and vertex-coefficient checks are verified in
+\texttt{checks/verify\_69\_221.py} and in the Lean formalization.
 \end{proof}
 
 \section{The periodic packing}

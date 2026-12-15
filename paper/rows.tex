@@ -1,38 +1,73 @@
-\begin{tikzpicture}[x=1.25cm,y=1.25cm, font=\small,line cap=round]
-  \foreach \y/\s/\name in {0/0/1,.8/.6/2,1.6/0/3}{
-    \draw[black!47,densely dotted] (\s-.433,\y)--(\s+4.033,\y);
-    \node[left] at (\s-.48,\y) {$D_{\name}$};
-    \draw[sea,thick,dashed] (\s,\y)--(\s+3.6,\y);
+\begin{tikzpicture}[x=1.22cm,y=1.22cm,font=\small,line cap=round]
+  % Exact collision-free 11-disk curved penny packing
+  \coordinate (p0) at (0.0000,0.0000);
+  \coordinate (p1) at (1.1800,0.0800);
+  \coordinate (p2) at (2.3600,0.0400);
+  \coordinate (p3) at (3.3381,-0.1679);
+  \coordinate (q0) at (0.5355,0.8446);
+  \coordinate (q1) at (1.7973,0.8667);
+  \coordinate (q2) at (3.0291,0.7831);
+  \coordinate (q3) at (4.0194,0.6440);
+  \coordinate (r0) at (1.1528,1.6313);
+  \coordinate (r1) at (2.4665,1.6098);
+  \coordinate (r2) at (3.6448,1.5712);
+
+  % Unit-diameter disks (radius 0.5)
+  \foreach \v in {p0,p1,p2,p3,q0,q1,q2,q3,r0,r1,r2}{
+    \draw[fill=sea!5,draw=black!22,line width=.35pt] (\v) circle (.5);
   }
-  \foreach \i in {0,1,2,3}{
-    \draw[wire] (1.2*\i,0)--(1.2*\i+.6,.8)--(1.2*\i,1.6);
-    \ifnum\i<3
-      \draw[wire] (1.2*\i+1.2,0)--(1.2*\i+.6,.8)--(1.2*\i+1.2,1.6);
-    \fi
+
+  % Horizontal h/2 extensions at row ends
+  \draw[black!45,densely dotted,line width=.6pt]
+    (-0.433,0.0000)--(p0) (p3)--(3.7711,-0.1679)
+    (0.1025,0.8446)--(q0) (q3)--(4.4524,0.6440)
+    (0.7198,1.6313)--(r0) (r2)--(4.0778,1.5712);
+  \node[left] at (-0.45,0.00) {$D_1$};
+  \node[left] at (0.08,0.84) {$D_2$};
+  \node[left] at (0.70,1.63) {$D_3$};
+
+  % Cross contacts (unit distance, steep)
+  \draw[wire,line width=.65pt]
+    (p0)--(q0)--(p1)--(q1)--(p2)--(q2)--(p3)
+    (q0)--(r0)--(q1)--(r1)--(q2)--(r2)--(q3);
+
+  % Added steps (dashed teal) and rightward unit contacts (solid teal)
+  \draw[sea,thick,dashed] (p0)--(p1)--(p2) (q0)--(q1)--(q2) (r0)--(r1)--(r2);
+  \draw[sea,line width=1.15pt] (p2)--(p3) (q2)--(q3);
+
+  % Vertical line t through midpoint of cross contact uv (p1--q1)
+  \draw[rust,thin] (1.4887,-0.45)--(1.4887,1.28);
+  \fill[rust] (1.4887,0.4733) circle (1.9pt);
+  \node[below,rust] at (1.4887,-0.44) {$t$};
+  \node[below=2pt] at (p1) {$u$};
+  \node[above=3pt] at (q1) {$v$};
+
+  % Vertices
+  \foreach \v in {p0,p1,p2,p3,q0,q1,q2,q3,r0,r1,r2}{
+    \fill (\v) circle (1.75pt);
   }
-  \draw[sea,thick] (4.2,.8)--(5.18,0.998997);
-  \fill (5.18,.998997) circle (1.65pt);
-  \draw[black!47,densely dotted] (5.18,.998997)--(5.613,.998997);
-  \foreach \i in {0,1,2,3}{
-    \fill (1.2*\i,0) circle (1.65pt) (1.2*\i+.6,.8) circle (1.65pt)
-      (1.2*\i,1.6) circle (1.65pt);
-  }
-  \draw[sea,thin] (2.1,-.35)--(2.1,1.07);
-  \fill[sea] (2.1,.4) circle (1.9pt);
-  \node[below] at (2.1,-.28) {$t$};
-  \node[below] at (2.4,0) {$u$};
-  \node[above] at (1.8,.8) {$v$};
-  \begin{scope}[shift={(6.7,.8)},scale=1.55]
+
+  % Right panel: Reuleaux triangle of step vectors
+  \begin{scope}[shift={(5.55,0.75)},scale=1.55]
     \coordinate (A) at (.8660254,-.5);
     \coordinate (B) at (.8660254,.5);
     \coordinate (C) at (1.7320508,0);
-    \draw[black!42,densely dotted] (0,0)--(A)--(B)--cycle (A)--(C)--(B);
-    \path[fill=sea!9,draw=sea,semithick] (A) arc (-90:-30:1)
+    % +-30 deg sector rays and unit circle arc
+    \draw[black!35,densely dotted] (0,0)--(1.95*0.866,-1.95*0.5) (0,0)--(1.95*0.866,1.95*0.5);
+    \draw[black!30,thin] (-32:1) arc (-32:32:1);
+    \draw[black!42,densely dotted] (A)--(B)--(C)--cycle;
+    % Shaded Reuleaux triangle (diameter 1)
+    \path[fill=sea!12,draw=sea,semithick] (A) arc (-90:-30:1)
       arc (30:90:1) arc (150:210:1)--cycle;
-    \draw[->,semithick] (0,0)--(1.22,.13) ;
+    % Rightward unit-contact arc highlighted (centered at origin)
+    \draw[sea,line width=1.1pt] (-30:1) arc (-30:30:1);
+    % Sample step vector
+    \draw[->,rust,semithick] (0,0)--(1.26,.14);
     \foreach \z/\pos in {A/below,B/above,C/right}{
-      \fill (\z) circle (1.4pt) node[\pos] {$\z$};
+      \fill (\z) circle (1.35pt) node[\pos] {$\z$};
     }
-    \fill (0,0) circle (1.4pt) node[left] {$0$};
+    \fill (0,0) circle (1.35pt) node[left] {$0$};
+    \node[font=\scriptsize,black!65] at (0.55,-0.52) {$-30^\circ$};
+    \node[font=\scriptsize,black!65] at (0.55,0.52) {$+30^\circ$};
   \end{scope}
 \end{tikzpicture}
