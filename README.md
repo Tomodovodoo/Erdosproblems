@@ -62,6 +62,22 @@ kernel, NanoDa and con-ron. The latter accepted 14,737 declarations.
 Each of the three theorems depends on exactly the three standard axioms
 listed above.
 
+### Optional cross-checks
+
+After `lake build`, run `lake env lean checks/GraphForm.lean`. This
+[additional proof](checks/GraphForm.lean) identifies `g` with the guarantee
+defined using Mathlib's `SimpleGraph.indepNum` on finite subsets of the
+Euclidean plane. It transfers both bounds to this formulation. The file
+imports the Solution and is outside the three Comparator statements.
+
+To repeat the build, axiom checks and graph proof on Lean 4.28.0, run
+`python3 checks/replay_428.py`. The [replay script](checks/replay_428.py)
+copies the project sources into `.lake/replay_428` and uses the
+[original dependency lock](checks/mathlib-428.json). It leaves the root
+toolchain and manifest unchanged. With a matching local dependency cache,
+pass `--packages-dir /path/to/.lake/packages`. Comparator runs on the
+root toolchain only.
+
 ## Reproduce the finite checks
 
 Use Python 3.10 or later with assertions enabled. These commands use only
